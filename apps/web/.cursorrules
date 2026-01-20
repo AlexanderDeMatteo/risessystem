@@ -1,0 +1,41 @@
+# RISESSYSTEM // PROJECT RULES & CONTEXT
+
+## 1. Project Philosophy
+- **Identity:** We are building "RisesSystem", a high-performance SaaS for Gyms.
+- **Vibe:** "Cyberpunk Athletics". Elite, Dark, Neon, Fast.
+- **Design System:** Minimalist UI with "Gamer" aesthetics (High contrast, Neon Green Accents).
+- **Core Principle:** Performance first. No bloat. strict typing.
+
+## 2. Tech Stack (Strict)
+- **Monorepo:** Turborepo.
+- **Frontend (Web):** Next.js 15 (App Router), React 19.
+- **Styling:** Tailwind CSS v3 (Not v4 yet).
+- **UI Library:** Shadcn/UI (Radix Primitives).
+- **Icons:** Lucide React.
+- **Backend/Auth:** Firebase (Client SDK).
+- **State:** React Query (TanStack Query).
+
+## 3. Coding Standards (TypeScript)
+- **Strict Mode:** No `any` types. Always define Interfaces for data models (e.g., `User`, `Gym`, `Workout`).
+- **Components:** Functional components using Arrow Functions.
+  - Example: `const Button = () => { ... }`
+- **Imports:** Use absolute imports with `@/` alias (e.g., `import { Button } from "@/components/ui/button"`).
+- **File Structure:** - `app/admin/...` for Dashboard routes.
+  - `components/ui/...` for Shadcn primitives.
+  - `components/admin/...` for business logic components.
+
+## 4. Design & Tailwind Rules
+- **Dark Mode Default:** The app is strictly Dark Mode (`zinc-950` background).
+- **Colors:** - Background: `bg-zinc-950` or `bg-[#09090b]`.
+  - Borders: `border-zinc-800`.
+  - Primary/Accent: Neon Green (`#ccff00`) for Call-to-Actions and active states.
+- **Styling Utility:** ALWAYS use `cn()` (clsx + tailwind-merge) when combining classes.
+  - Bad: `className={"btn " + className}`
+  - Good: `className={cn("btn", className)}`
+
+## 5. Behavior for Cursor AI
+- **Context:** Always check `@package.json` and `@tailwind.config.js` before suggesting styles.
+- **Docs:** Prefer using the indexed documentation (@Next.js, @Shadcn UI) over general knowledge.
+- **Code Generation:** Do not be lazy. Write the FULL code, do not leave "// ... rest of code" comments unless explicitly asked for brevity.
+- **Next.js 15 Specifics:** - Use `await params` in dynamic routes (Next.js 15 breaking change).
+  - Use Server Components by default. Add `"use client"` only when interactivity (hooks) is needed.
