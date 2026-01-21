@@ -11,9 +11,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Edit, Trash2, Power, PowerOff, Search } from "lucide-react";
+import { Edit, Trash2, Power, PowerOff, Search, QrCode } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Member } from "@/lib/firebase/members";
+import { QrModal } from "./members/qr-modal";
 
 // Extended member type to include plan and expiration (optional fields)
 interface MemberWithPlan extends Member {
@@ -38,6 +39,8 @@ export function MembersTable({
   const [statusFilter, setStatusFilter] = useState<
     "all" | "active" | "expired" | "upcoming"
   >("all");
+  const [selectedMemberQr, setSelectedMemberQr] = useState<Member | null>(null);
+  const [showQrModal, setShowQrModal] = useState(false);
 
   const getInitials = (name: string) => {
     return name
@@ -340,6 +343,18 @@ export function MembersTable({
                           <Button
                             variant="ghost"
                             size="icon"
+                            onClick={() => {
+                              setSelectedMemberQr(member);
+                              setShowQrModal(true);
+                            }}
+                            className="h-8 w-8 text-zinc-400 hover:text-[#ccff00] hover:bg-zinc-800"
+                            title="Ver código de acceso"
+                          >
+                            <QrCode className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
                             onClick={() => onToggleStatus(member.dni, member.status)}
                             className={cn(
                               "h-8 w-8",
@@ -387,6 +402,19 @@ export function MembersTable({
           </div>
         )}
       </CardContent>
+
+      {/* QR Code Modal */}
+      {selectedMemberQr && (
+        <QrModal
+          isOpen={showQrModal}
+          onClose={() => {
+            setShowQrModal(false);
+            setSelectedMemberQr(null);
+          }}
+          memberId={selectedMemberQr.dni}
+          memberName={selectedMemberQr.fullName}
+        />
+      )}
     </Card>
   );
 }
